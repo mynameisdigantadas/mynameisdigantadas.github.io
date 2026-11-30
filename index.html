@@ -364,13 +364,34 @@ p.powerd-by {
     --flip-radius: 10px;
     position: relative;
     /* width: 100%; */
-    height: 35vh;
+    height: auto;
     margin: 20px;
     perspective: var(
     --flip-perspective);
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
+}
+[data-flip-card][data-flip-height="auto"] {
+    height: auto;
+    min-height: 0;
+}
+
+[data-flip-card][data-flip-height="auto"] [data-flip-inner] {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    transform-style: preserve-3d;
+}
+
+[data-flip-card][data-flip-height="auto"] [data-flip-front],
+[data-flip-card][data-flip-height="auto"] [data-flip-back] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    backface-visibility: hidden;
 }
 
 [data-flip-inner] {
@@ -445,13 +466,14 @@ p.powerd-by {
 
 </style>
 <style>
-    body > section.main-container > div:nth-child(1) > div > article > div{
+    body > section.main-container > div:nth-child(1) > div > article > div {
         display: flex;
         flex-direction: column;
         background-color: #ffffff;
         justify-content: center;
         flex-wrap: wrap;
         text-align: center;
+        width: -webkit-fill-available;
         padding: 10px;
         border-radius: 10px;
         align-items: center;
@@ -475,7 +497,7 @@ p.powerd-by {
 
 
 <!-- FLIP COMPONENT 1 -->
-<div data-flip-card data-flip-height="400px">
+<div data-flip-card data-flip-height="auto" data-flip-autoplay="true">
 
     <div data-flip-inner>
 
@@ -896,6 +918,18 @@ p.powerd-by {
             }
         }
 
+        updateAutoHeight() {
+            if (this.root.dataset.flipHeight !== "auto") return;
+
+            const frontHeight = this.front.scrollHeight;
+            const backHeight = this.back.scrollHeight;
+
+            const height = Math.max(frontHeight, backHeight);
+
+            this.root.style.height = height + "px";
+            this.inner.style.height = height + "px";
+        }
+
         /* RENDER ROTATION */
 
         render(angle) {
@@ -1100,10 +1134,19 @@ p.powerd-by {
             };
 
             setTimeout(playNext, 500);
+            
+        this.updateAutoHeight();
+            
+            if (this.root.dataset.flipHeight === "auto") {
+                const resizeObserver = new ResizeObserver(() => {
+                    this.updateAutoHeight();
+                });
+            
+                resizeObserver.observe(this.front);
+                resizeObserver.observe(this.back);
+            }
         }
     }
-
-
     /* INITIALIZE ONE CARD */
 
     function initializeCard(root) {
