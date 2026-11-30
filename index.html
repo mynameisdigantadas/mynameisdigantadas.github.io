@@ -1145,6 +1145,7 @@ p.powerd-by {
                 resizeObserver.observe(this.front);
                 resizeObserver.observe(this.back);
             }
+
             const sequence = [
                 () => this.flipLeft(),
                 () => this.flipRight(),
@@ -1165,7 +1166,7 @@ p.powerd-by {
                 setTimeout(playNext, this.duration + 350);
             };
 
-            setTimeout(playNext, 500);
+            setTimeout(playNext, 3000);
             
         }
     }
