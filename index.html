@@ -325,28 +325,180 @@ p.powerd-by {
     }
 }
 </style>
+<style>
+
+/* ==================================
+   PORTABLE 3D FLIP COMPONENT
+================================== */
+
+/* [data-flip-card] {
+    --flip-perspective: 1200px;
+    --flip-duration: 800ms;
+    --flip-radius: 22px;
+
+    position: relative;
+    width: 100%;
+    height: var(--flip-height, 450px);
+
+    perspective: var(--flip-perspective);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+} */
+[data-flip-card] {
+    --flip-perspective: 1200px;
+    --flip-duration: 800ms;
+    --flip-radius: 10px;
+    position: relative;
+    /* width: 100%; */
+    height: 350px;
+    margin: 20px;
+    perspective: var(
+    --flip-perspective);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+[data-flip-inner] {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+
+    will-change: transform;
+}
+
+/* Both faces */
+
+[data-flip-front],
+[data-flip-back] {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: var(--flip-radius);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Front */
+
+[data-flip-front] {
+    transform: rotateY(0deg);
+}
+
+/* Back */
+
+[data-flip-back] {
+    transform: rotateY(180deg);
+}
+
+/* Optional default styling */
+
+[data-flip-front],
+[data-flip-back] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Example colors */
+
+.demo-front {
+    color: white;
+    background: linear-gradient(135deg,#1677ff,#7839e8);
+}
+
+.demo-back {
+    color: white;
+    background: linear-gradient(135deg,#ff512f,#dd2476);
+}
+
+/* Dragging */
+
+[data-flip-card].is-dragging {
+    cursor: grabbing;
+}
+
+</style>
+<style>
+    body > section.main-container > div:nth-child(1) > div > article > div{
+        display: flex;
+        flex-direction: column;
+        background-color: #ffffff;
+        justify-content: center;
+        flex-wrap: wrap;
+        text-align: center;
+        padding: 10px;
+        border-radius: 10px;
+        align-items: center;
+    }
+    body > section.main-container > div:nth-child(1) > div > article > div > div.d1 > img{
+        width: 68px;
+        border-radius: 50px;
+    }
+    body > section.main-container > div:nth-child(1) > div > article > div > div.d1{
+            display: flex;
+    margin: 10px;
+    border: 5px solid #f2f2f2;
+    border-radius: 50px;
+    box-shadow: 1px 1px 10px 0px #5f89ab;
+    padding: 0;
+    }
+</style>
 <body class="xvb4b4 x6n32m9 x1nr1p0w x1ehdrup">
         <div id="blaer-efect" class="blaer-efect"></div>
     <section class="main-container">
-        <div class="profile">
-            <div class="d1">
-                <img src="image/profile.jpg" alt="">
-            </div>
-            <div class="d2">
-                <h1>
-                    <a href="" class="typewrite" data-period="2000" data-type="[ &quot;Hi&quot;,&quot; I'm DIGANTA&quot;, &quot;I'm Creative&quot;, &quot;I Love to Designing&quot;, &quot;I Love to develop&quot;, &quot; I Love to learn&quot;, &quot;I Love to create&quot; ]"><span class="wrap"></span></a>
-                </h1>
-                <p>The Creater Boy</p>
-                <div class="connect-with-me">
-                    <a href="https://wa.me/7584997310"><button style="width: 120px; background-color: #2f6af3;font-size: 12px;border-radius: 10px;border: 0;margin: 10px;" type="button" class="btn btn-primary">CHAT WITH ME</button></a>
-                    <!-- <a href="chat.html"><button style="width: 120px; background-color: #2f6af3;font-size: 12px;border-radius: 10px;border: 0;margin: 10px;" type="button" class="btn btn-primary">CHAT WITH A.I</button></a> -->
-                    <!-- <p>OR</p> -->
-                    <!-- <a href="https://wa.me/6296537272"><button style="width: 120px; background-color: #13a245;font-size: 12px;border-radius: 10px;border: 0;margin: 10px;" type="button" class="btn btn-success">CHAT WITH ME</button></a> -->
+
+        <!-- FLIP COMPONENT 1 -->
+        <div data-flip-card data-flip-height="400px">
+        
+            <div data-flip-inner>
+            
+                <!-- FRONT: Any HTML elements -->
+                <article data-flip-front>
+                <div class="profile">
+                    <div class="d1">
+                        <img src="image/profile.jpg" alt="">
+                    </div>
+                    <div class="d2">
+                        <h1>
+                            <a href="" class="typewrite" data-period="2000" data-type="[ &quot;Hi&quot;,&quot; I'm DIGANTA&quot;, &quot;I'm Creative&quot;, &quot;I Love to Designing&quot;, &quot;I Love to develop&quot;, &quot; I Love to learn&quot;, &quot;I Love to create&quot; ]"><span class="wrap"></span></a>
+                        </h1>
+                        <p>The Creater Boy</p>
+                        <div class="connect-with-me">
+                            <a href="https://wa.me/7584997310"><button style="width: 120px; background-color: #2f6af3;font-size: 12px;border-radius: 10px;border: 0;margin: 10px;" type="button" class="btn btn-primary">CHAT WITH ME</button></a>
+                            <!-- <a href="chat.html"><button style="width: 120px; background-color: #2f6af3;font-size: 12px;border-radius: 10px;border: 0;margin: 10px;" type="button" class="btn btn-primary">CHAT WITH A.I</button></a> -->
+                            <!-- <p>OR</p> -->
+                            <!-- <a href="https://wa.me/6296537272"><button style="width: 120px; background-color: #13a245;font-size: 12px;border-radius: 10px;border: 0;margin: 10px;" type="button" class="btn btn-success">CHAT WITH ME</button></a> -->
+                        </div>
+                        <p class=" glob">I love technology, programming is a part of me</p>
+                        <p class="glob2">I am always there to help you. Please follow me. I have no expectations from you, if you like me, definitely contact me</p>
+                    </div>
                 </div>
-                <p class=" glob">I love technology, programming is a part of me</p>
-                <p class="glob2">I am always there to help you. Please follow me. I have no expectations from you, if you like me, definitely contact me</p>
+                </article>
+            
+                <!-- BACK: Any HTML elements -->
+                <section data-flip-back>
+                    <h1>Back Side</h1>
+                    <p>This is the back content.</p>
+                    <button type="button">Click Me</button>
+                </section>
+            
             </div>
+        
         </div>
+
         <div class="worning alert alert-warning alert-dismissible fade show" role="alert">
             <svg style="width: 15px; color: #c32d2d;" xmlns="http://www.w3.org/2000/svg" class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" viewBox="0 0 16 16" role="img" aria-label="Warning:">
                 <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"></path>
@@ -602,6 +754,458 @@ p.powerd-by {
         iframeContainer.addEventListener('touchstart', startDrag);
         document.addEventListener('touchmove', performDrag);
         document.addEventListener('touchend', stopDrag);
+      </script>
+      <script>
+
+(function () {
+    "use strict";
+
+    const instances = new WeakMap();
+
+    const FLIP_ANGLE = 180;
+    const SWIPE_THRESHOLD = 50;
+
+    class PortableFlipCard {
+
+        constructor(root) {
+
+            this.root = root;
+            this.inner = root.querySelector("[data-flip-inner]");
+
+            this.front = root.querySelector("[data-flip-front]");
+            this.back = root.querySelector("[data-flip-back]");
+
+            if (!this.inner || !this.front || !this.back) {
+                console.warn(
+                    "Flip card requires inner, front and back elements:",
+                    root
+                );
+                return;
+            }
+
+            this.rotation = 0;
+            this.startRotation = 0;
+            this.startX = 0;
+            this.startY = 0;
+
+            this.dragging = false;
+            this.animationId = null;
+            this.pointerId = null;
+
+            this.duration = parseFloat(
+                root.dataset.flipSpeed || 800
+            );
+
+            this.sensitivity = parseFloat(
+                root.dataset.flipSensitivity || 0.8
+            );
+
+            this.threshold = parseFloat(
+                root.dataset.flipThreshold || SWIPE_THRESHOLD
+            );
+
+            this.initialize();
+        }
+
+        initialize() {
+
+            const height = this.root.dataset.flipHeight;
+
+            if (height) {
+                this.root.style.setProperty(
+                    "--flip-height",
+                    height
+                );
+            }
+
+            const perspective = this.root.dataset.flipPerspective;
+
+            if (perspective) {
+                this.root.style.setProperty(
+                    "--flip-perspective",
+                    perspective
+                );
+            }
+
+            this.root.style.setProperty(
+                "--flip-duration",
+                this.duration + "ms"
+            );
+
+            this.render(0);
+
+            this.root.addEventListener(
+                "pointerdown",
+                this.pointerDown.bind(this)
+            );
+
+            this.root.addEventListener(
+                "pointermove",
+                this.pointerMove.bind(this)
+            );
+
+            this.root.addEventListener(
+                "pointerup",
+                this.pointerUp.bind(this)
+            );
+
+            this.root.addEventListener(
+                "pointercancel",
+                this.pointerUp.bind(this)
+            );
+
+            // Optional initial animation
+            if (this.root.dataset.flipAutoplay === "true") {
+                this.autoplay();
+            }
+        }
+
+        /* RENDER ROTATION */
+
+        render(angle) {
+
+            this.rotation = angle;
+
+            this.inner.style.transform =
+                `rotateY(${angle}deg)`;
+
+        }
+
+        /* CANCEL CURRENT ANIMATION */
+
+        stopAnimation() {
+
+            if (this.animationId !== null) {
+
+                cancelAnimationFrame(this.animationId);
+
+                this.animationId = null;
+            }
+        }
+
+        /* SMOOTH ANIMATION */
+
+        animateTo(target) {
+
+            this.stopAnimation();
+
+            const from = this.rotation;
+            const distance = target - from;
+            const startTime = performance.now();
+
+            const duration = Math.max(1, this.duration);
+
+            const animate = (now) => {
+
+                const progress = Math.min(
+                    (now - startTime) / duration,
+                    1
+                );
+
+                const ease = 1 - Math.pow(1 - progress, 3);
+
+                this.render(from + distance * ease);
+
+                if (progress < 1) {
+
+                    this.animationId =
+                        requestAnimationFrame(animate);
+
+                } else {
+
+                    this.animationId = null;
+
+                    this.render(target);
+                }
+            };
+
+            this.animationId = requestAnimationFrame(animate);
+        }
+
+        /* FLIP LEFT */
+
+        flipLeft() {
+
+            const target =
+                (Math.round(this.rotation / FLIP_ANGLE) + 1)
+                * FLIP_ANGLE;
+
+            this.animateTo(target);
+        }
+
+        /* FLIP RIGHT */
+
+        flipRight() {
+
+            const target =
+                (Math.round(this.rotation / FLIP_ANGLE) - 1)
+                * FLIP_ANGLE;
+
+            this.animateTo(target);
+        }
+
+        /* POINTER DOWN */
+
+        pointerDown(e) {
+
+            if (e.pointerType === "mouse" && e.button !== 0) {
+                return;
+            }
+
+            if (this.dragging) return;
+
+            this.stopAnimation();
+
+            this.dragging = true;
+
+            this.pointerId = e.pointerId;
+
+            this.startX = e.clientX;
+            this.startY = e.clientY;
+
+            this.startRotation = this.rotation;
+
+            this.root.classList.add("is-dragging");
+
+            try {
+                this.root.setPointerCapture(e.pointerId);
+            } catch (_) {}
+        }
+
+        /* REAL-TIME POINTER MOVE */
+
+        pointerMove(e) {
+
+            if (!this.dragging) return;
+
+            if (e.pointerId !== this.pointerId) return;
+
+            const dx = e.clientX - this.startX;
+
+            const newRotation =
+                this.startRotation +
+                dx * this.sensitivity;
+
+            this.render(newRotation);
+        }
+
+        /* POINTER UP */
+
+        pointerUp(e) {
+
+            if (!this.dragging) return;
+
+            if (e.pointerId !== this.pointerId) return;
+
+            this.dragging = false;
+
+            this.root.classList.remove("is-dragging");
+
+            const dx = e.clientX - this.startX;
+            const dy = e.clientY - this.startY;
+
+            let target;
+
+            // Ignore vertical gestures
+            if (Math.abs(dx) < Math.abs(dy)) {
+
+                target = this.startRotation;
+
+            }
+
+            // Swipe left: advance 180 degrees
+            else if (dx < -this.threshold) {
+
+                target = this.startRotation - FLIP_ANGLE;
+
+            }
+
+            // Swipe right: reverse 180 degrees
+            else if (dx > this.threshold) {
+
+                target = this.startRotation + FLIP_ANGLE;
+
+            }
+
+            // Small drag: return to starting position
+            else {
+
+                target = this.startRotation;
+
+            }
+
+            this.animateTo(target);
+
+            this.pointerId = null;
+        }
+
+        /* INITIAL ANIMATION */
+
+        autoplay() {
+
+            const sequence = [
+                () => this.flipLeft(),
+                () => this.flipRight(),
+                () => this.flipLeft(),
+                () => this.flipRight()
+            ];
+
+            let index = 0;
+
+            const playNext = () => {
+
+                if (index >= sequence.length) return;
+
+                if (this.dragging) return;
+
+                sequence[index++]();
+
+                setTimeout(playNext, this.duration + 350);
+            };
+
+            setTimeout(playNext, 500);
+        }
+    }
+
+
+    /* INITIALIZE ONE CARD */
+
+    function initializeCard(root) {
+
+        if (instances.has(root)) return;
+
+        const instance = new PortableFlipCard(root);
+
+        if (instance.inner) {
+            instances.set(root, instance);
+        }
+    }
+
+
+    /* INITIALIZE ALL CARDS */
+
+    function initializeAll(scope = document) {
+
+        if (scope.matches &&
+            scope.matches("[data-flip-card]")) {
+
+            initializeCard(scope);
+        }
+
+        if (scope.querySelectorAll) {
+
+            scope.querySelectorAll("[data-flip-card]")
+                .forEach(initializeCard);
+        }
+    }
+
+
+    /* EXTERNAL BUTTON CONTROLS */
+
+    document.addEventListener("click", function(e) {
+
+        const left = e.target.closest("[data-flip-left]");
+        const right = e.target.closest("[data-flip-right]");
+
+        const button = left || right;
+
+        if (!button) return;
+
+        const selector = button.dataset.flipTarget;
+
+        if (!selector) return;
+
+        let target;
+
+        try {
+            target = document.querySelector(selector);
+        } catch (_) {
+            console.warn("Invalid flip target:", selector);
+            return;
+        }
+
+        if (!target) return;
+
+        const instance = instances.get(target);
+
+        if (!instance) return;
+
+        if (left) {
+            instance.flipLeft();
+        } else {
+            instance.flipRight();
+        }
+
+    });
+
+
+    /* AUTOMATIC INITIALIZATION */
+
+    function start() {
+
+        initializeAll();
+
+        // Detect dynamically added components
+        const observer = new MutationObserver(function(records) {
+
+            records.forEach(function(record) {
+
+                record.addedNodes.forEach(function(node) {
+
+                    if (node.nodeType === 1) {
+                        initializeAll(node);
+                    }
+
+                });
+
+            });
+
+        });
+
+        observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener("DOMContentLoaded", start);
+
+    } else {
+
+        start();
+
+    }
+
+
+    /* PUBLIC API */
+
+    window.PortableFlip = {
+
+        init: initializeAll,
+
+        left: function(selector) {
+
+            const root = document.querySelector(selector);
+            const instance = root && instances.get(root);
+
+            if (instance) instance.flipLeft();
+        },
+
+        right: function(selector) {
+
+            const root = document.querySelector(selector);
+            const instance = root && instances.get(root);
+
+            if (instance) instance.flipRight();
+        }
+
+    };
+
+})();
+
       </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
