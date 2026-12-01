@@ -502,27 +502,6 @@ body {
 /* =========================================
    1. FIXED 3D VIEWER
 ========================================= */
-
-#viewer {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: 1;
-    background: transparent;
-}
-
-#viewer canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    filter: blur(0px);
-    transition: filter var(--blur-duration, .65s) ease;
-}
-
-#viewer.blurred canvas {
-    filter: blur(var(--model-blur, 7px));
-}
 /* General page scrolling */
 html,
 body {
@@ -530,6 +509,8 @@ body {
     min-height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* Fixed 3D viewer */
@@ -537,6 +518,12 @@ body {
     position: fixed;
     inset: 0;
     z-index: 1;
+}
+
+/* Three.js canvas */
+#viewer canvas {
+    pointer-events: auto;
+    touch-action: pan-y;
 }
 
 /* Scroll sections */
@@ -558,7 +545,7 @@ body {
     pointer-events: auto;
 }
 
-/* Mobile optimization */
+/* Mobile */
 @media (max-width: 768px) {
     html,
     body {
@@ -569,30 +556,21 @@ body {
     }
 
     #viewer {
-        pointer-events: none !important;
+        pointer-events: none;
     }
 
     #viewer canvas {
-        pointer-events: none !important;
+        pointer-events: auto;
+        touch-action: pan-y;
     }
 
     .scroll-section {
-        pointer-events: auto !important;
+        pointer-events: auto;
         touch-action: pan-y;
     }
 
     .scroll-section * {
         touch-action: pan-y;
-    }
-
-    .scroll-section a,
-    .scroll-section button,
-    .scroll-section section,
-    .scroll-section label,
-    .scroll-section input,
-    .scroll-section textarea,
-    .scroll-section select {
-        pointer-events: auto !important;
     }
 }
 /* =========================================
