@@ -541,6 +541,7 @@ body {
 .scroll-section textarea,
 .scroll-section select,
 .scroll-section label,
+.bottomhetro button,
 .scroll-section .element-box {
     pointer-events: auto;
 }
@@ -1057,7 +1058,14 @@ button:hover {
             and scroll down to learn more about
             its design and features.
         </p>
-
+        <button
+            type="button"
+            onclick="document.querySelector('#main-scroll-profile-container').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            })">
+            Click Me
+        </button>
     </div>
 
 
