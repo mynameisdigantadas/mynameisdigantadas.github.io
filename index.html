@@ -502,78 +502,28 @@ body {
 /* =========================================
    1. FIXED 3D VIEWER
 ========================================= */
-/* General page scrolling */
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-    touch-action: pan-y;
-    -webkit-overflow-scrolling: touch;
-}
 
-/* Fixed 3D viewer */
 #viewer {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100vh;
     z-index: 1;
+    background: transparent;
 }
 
-/* Three.js canvas */
 #viewer canvas {
-    pointer-events: auto;
-    touch-action: pan-y;
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: blur(0px);
+    transition: filter var(--blur-duration, .65s) ease;
 }
 
-/* Scroll sections */
-.scroll-section {
-    position: relative;
-    z-index: 5;
-    pointer-events: auto;
-    touch-action: pan-y;
+#viewer.blurred canvas {
+    filter: blur(var(--model-blur, 7px));
 }
 
-/* Interactive elements */
-.scroll-section a,
-.scroll-section button,
-.scroll-section input,
-.scroll-section textarea,
-.scroll-section select,
-.scroll-section label,
-.bottomhetro button,
-.scroll-section .element-box {
-    pointer-events: auto;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-    html,
-    body {
-        overflow-x: hidden;
-        overflow-y: auto;
-        touch-action: pan-y;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    #viewer {
-        pointer-events: none;
-    }
-
-    #viewer canvas {
-        pointer-events: auto;
-        touch-action: pan-y;
-    }
-
-    .scroll-section {
-        pointer-events: auto;
-        touch-action: pan-y;
-    }
-
-    .scroll-section * {
-        touch-action: pan-y;
-    }
-}
 /* =========================================
    2. ANIMATED HERO TEXT
 ========================================= */
@@ -795,6 +745,7 @@ button:hover {
 
 /* Make interactive elements clickable */
 .scroll-section a,
+.bottomhetro button,
 .scroll-section button,
 .scroll-section input,
 .scroll-section textarea,
@@ -1087,7 +1038,7 @@ button:hover {
      SCROLL CONTENT
 ========================================= -->
 
-<section class="scroll-section scroll-intro">
+<section class="scroll-section scroll-intro" style="width: 0;height: 0;">
     <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
 </section>
 
