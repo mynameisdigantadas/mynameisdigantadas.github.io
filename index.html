@@ -1297,14 +1297,6 @@ const CONFIG = {
         minDistance: 0.5,
         maxDistance: 100
     },
-    mobile: {
-        maxPixelRatio: 1.25,
-        targetFPS: 30,
-        disableModelControls: false,
-        disableRealtimeShadows: true,
-        blur: 2,
-        disableAutoRotation: true
-    },
 
     lighting: {
         ambient: 1.5,
@@ -1569,19 +1561,13 @@ const controls = new OrbitControls(
     renderer.domElement
 );
 
-controls.enabled = true;
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
-// Normal mouse wheel scrolls the webpage.
-controls.enableZoom = true;
-controls.enablePan = true;
-controls.enableRotate = true;
 
-// Mobile touch interaction
-if (isMobileDevice) {
-    controls.touches.ONE = THREE.TOUCH.ROTATE;
-    controls.touches.TWO = THREE.TOUCH.DOLLY_ROTATE;
-}
+// Normal mouse wheel scrolls the webpage.
+controls.enableZoom = false;
+
+controls.enablePan = true;
 
 controls.minDistance = CONFIG.camera.minDistance;
 controls.maxDistance = CONFIG.camera.maxDistance;
